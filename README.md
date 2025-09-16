@@ -53,10 +53,57 @@ psycopg-binary==3.2.1
 
 ## 🛠️ Installation
 
+### Quick start (after cloning)
+
+1. Clone the repo and enter the folder:
+   ```bash
+   git clone https://github.com/PareshKondeti/ATR_Phase2.git
+   cd ATR_Phase2
+   ```
+
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate  # Windows
+   # source .venv/bin/activate  # WSL/macOS/Linux
+   ```
+
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Configure environment variables (Supabase; optional training behavior):
+   - Windows PowerShell (current session):
+     ```powershell
+     $env:SUPABASE_URL="https://<your-project-ref>.supabase.co"
+     $env:SUPABASE_KEY="<your-service-role-or-anon-key>"
+     $env:AUTO_SUMMARY_ON_TRAIN=0  # 1 to enable auto-summary during /train-real
+     ```
+   - Or create a `.env` file (if you prefer) and load it before running.
+
+5. (Optional) Piper TTS assets:
+   - Place `piper.exe`, voice model `.onnx` and `espeak-ng-data/` under `piper/` if you need TTS.
+   - The repo’s `.gitignore` excludes large binaries; keep them local.
+
+6. Start the backend:
+   ```bash
+   .venv\Scripts\python.exe -m uvicorn backend.main:app --host 0.0.0.0 --port 8010 --reload
+   ```
+
+7. In a second terminal, start the frontend (static):
+   ```bash
+   python -m http.server 5500
+   ```
+
+8. Open the app:
+   - UI: `http://127.0.0.1:5500`
+   - API: `http://127.0.0.1:8010`
+
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
-   cd ATR-Model
+   git clone https://github.com/PareshKondeti/ATR_Phase2.git
+   cd ATR_Phase2
    ```
 
 2. **Create virtual environment**:

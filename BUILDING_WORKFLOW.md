@@ -34,6 +34,51 @@ ATR Model System
 
 ## 🚀 **Step-by-Step Building Process**
 
+### Quick start (after cloning)
+
+1. Clone and enter the project directory:
+   ```bash
+   git clone https://github.com/PareshKondeti/ATR_Phase2.git
+   cd ATR_Phase2
+   ```
+
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate  # Windows
+   # source .venv/bin/activate  # WSL/macOS/Linux
+   ```
+
+3. Install Python dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Set environment variables for Supabase and behavior flags:
+   ```powershell
+   $env:SUPABASE_URL="https://<your-project-ref>.supabase.co"
+   $env:SUPABASE_KEY="<your-service-role-or-anon-key>"
+   $env:AUTO_SUMMARY_ON_TRAIN=0  # 1 to enable summary during training
+   ```
+
+5. (Optional) Place Piper TTS runtime and voices under `piper/`:
+   - `piper.exe`, `onnxruntime.dll`, voice `.onnx`, `espeak-ng-data/`
+   - These are ignored by git; keep them local.
+
+6. Run services:
+   - Backend (terminal 1):
+     ```bash
+     .venv\Scripts\python.exe -m uvicorn backend.main:app --host 0.0.0.0 --port 8010 --reload
+     ```
+   - Frontend (terminal 2):
+     ```bash
+     python -m http.server 5500
+     ```
+
+7. Open UI and test:
+   - UI: `http://127.0.0.1:5500`
+   - API: `http://127.0.0.1:8010`
+
 ### **Phase 1: Project Setup**
 
 #### **1.1 Create Project Structure**
