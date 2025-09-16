@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ATR Modal - Phase 1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header" role="banner">
+        <div class="app-header__left">
+            <span class="brand">ATR Model</span>
+            <span id="apiStatusBadge" class="badge badge--muted" aria-live="polite" title="Backend status">Checking…</span>
+        </div>
+        <div class="app-header__right">
+            <button id="themeToggle" class="btn-icon" aria-label="Toggle theme" title="Toggle theme">🌓</button>
+        </div>
+    </header>
+    <main class="page">
+        <h1>Audio Training & Response (ATR)</h1>
+        <button id="openModalBtn" class="btn-primary">Open ATR</button>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="atrModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="atrModalTitle">
+        <div class="modal__backdrop" data-close></div>
+        <div class="modal__dialog" role="document">
+            <header class="modal__header">
+                <h2 id="atrModalTitle">ATR Console</h2>
+                <button id="closeModalBtn" class="modal__close" aria-label="Close" title="Close">×</button>
+            </header>
+
+            <nav class="tabs" role="tablist">
+                <button class="tab tab--active" data-tab="upload" role="tab" aria-selected="true">Upload</button>
+                <button class="tab" data-tab="training" role="tab" aria-selected="false">Training</button>
+                <button class="tab" data-tab="interaction" role="tab" aria-selected="false">Interaction</button>
+                <button class="tab" data-tab="response" role="tab" aria-selected="false">Response</button>
+                <button class="tab" data-tab="summary" role="tab" aria-selected="false">Summary & Q&A</button>
+            </nav>
+
+            <section class="tabpanels">
+                <!-- Upload Section -->
+                <div class="tabpanel tabpanel--active" data-panel="upload" role="tabpanel" aria-labelledby="tab-upload">
+                    <div class="section">
+                        <label for="audioFile" class="label">Select audio file (.mp3, .wav, .m4a)</label>
+                        <div id="dropArea" class="drop-area" aria-label="Drag and drop audio file here">
+                            <div class="drop-area__inner">
+                                <div class="drop-title">Drag & drop your audio here</div>
+                                <div class="drop-sub">or click to choose a file</div>
+                            </div>
+                        </div>
+                        <input id="audioFile" type="file" accept=".mp3,.wav,.m4a">
+                        <div id="fileInfo" class="file-info" aria-live="polite">No file chosen.</div>
+                        <button id="uploadBtn" class="btn-primary" style="margin-top: 10px;">Upload File</button>
+                    </div>
+                    <div class="section">
+                        <audio id="uploadAudio" controls preload="metadata"></audio>
+                    </div>
+                </div>
+
+                <!-- Training Section -->
+                <div class="tabpanel" data-panel="training" role="tabpanel" aria-labelledby="tab-training">
+                    <div class="section">
+                        <h3>Training Options</h3>
+                        <div class="training-buttons">
+                            <button id="startRealTrainBtn" class="btn-primary">Start AI Training</button>
+                        </div>
+                        <span id="trainStatus" class="muted"></span>
+                    </div>
+                    <div class="section">
+                        <label class="label">Progress</label>
+                        <div class="progress">
+                            <div id="trainProgressBar" class="progress__bar" style="width:0%"></div>
+                        </div>
+                        <div id="trainProgressText" class="muted">0%</div>
+                    </div>
+                    <div class="section">
+                        <label class="label">Stages</label>
+                        <ol class="stages" id="trainStages">
+                            <li class="stage" data-stage="prepare">Prepare</li>
+                            <li class="stage" data-stage="transcribe">Transcribe</li>
+                            <li class="stage" data-stage="chunk">Chunk</li>
+                            <li class="stage" data-stage="embed">Embed</li>
+                            <li class="stage" data-stage="qa_setup">QA Setup</li>
+                            <li class="stage" data-stage="summary">Summary</li>
+                            <li class="stage" data-stage="finalize">Finalize</li>
+                        </ol>
+                    </div>
+                    <div class="section">
+                        <div class="label">Artifact</div>
+                        <div id="trainArtifact" class="muted">—</div>
+                    </div>
+                </div>
+
+                <!-- Interaction Section (placeholder for Phase 1) -->
+                <div class="tabpanel" data-panel="interaction" role="tabpanel" aria-labelledby="tab-interaction">
+                    <div class="section row">
+                        <div class="col">
+                            <div class="group">
+                                <div class="label">Record audio (MediaRecorder)</div>
+                                <div class="controls">
+                                    <button id="recStartBtn" class="btn-secondary">Start</button>
+                                    <button id="recStopBtn" class="btn-secondary" disabled>Stop</button>
+                                    <span id="recStatus" class="muted">Idle</span>
+                                </div>
+                            </div>
+                            <div class="group">
+                                <div class="label">Recorded preview</div>
+                                <audio id="recordedPreview" controls preload="metadata"></audio>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="group">
+                                <label for="textPrompt" class="label">Text prompt</label>
+                                <textarea id="textPrompt" rows="4" placeholder="Type your question here..."></textarea>
+                            </div>
+                            <div class="group">
+                                <button id="submitInteractBtn" class="btn-primary">Send</button>
+                                <span id="submitStatus" class="muted"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Response Section (placeholder for Phase 1) -->
+                <div class="tabpanel" data-panel="response" role="tabpanel" aria-labelledby="tab-response">
+                    <div class="section">
+                        <div class="label">Response text</div>
+                        <div id="responseText" class="response-text"></div>
+                    </div>
+                    <div class="section">
+                        <div class="label">Response audio</div>
+                        <audio id="responseAudio" controls preload="metadata"></audio>
+                    </div>
+                </div>
+
+                <!-- Summary & Multi-Question Q&A -->
+                <div class="tabpanel" data-panel="summary" role="tabpanel" aria-labelledby="tab-summary">
+                    <div class="section">
+                        <div class="label">Select audio file context</div>
+                        <select id="fileSelect" class="select"></select>
+                        <span id="fileSelectStatus" class="muted"></span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="section">
+                            <div class="label">Transcript Summary <span id="summaryCount" class="muted"></span></div>
+                            <div class="controls">
+                                <button id="summarizeBtn" class="btn-secondary">Generate Summary</button>
+                                <button id="summaryPlayBtn" class="btn-secondary">Play</button>
+                                <button id="summaryCopyBtn" class="btn-secondary">Copy</button>
+                                <button id="summaryClearBtn" class="btn-secondary">Clear</button>
+                                <button id="summaryDownloadWavBtn" class="btn-secondary">WAV</button>
+                                <button id="summaryDownloadTxtBtn" class="btn-secondary">TXT</button>
+                            </div>
+                            <textarea id="summaryBox" rows="10" placeholder="Summary will appear here..."></textarea>
+                            <audio id="summaryAudio" controls preload="metadata" style="margin-top:8px;"></audio>
+                        </div>
+                        <div class="section">
+                            <div class="label">Ask Multiple Questions</div>
+                            <textarea id="multiPrompt" rows="10" placeholder="Enter one or more questions separated by new lines or punctuation."></textarea>
+                            <div class="controls" style="margin-top:8px;">
+                                <button id="multiAskBtn" class="btn-primary">Ask</button>
+                                <button id="multiAskFromAudioBtn" class="btn-secondary">Ask from Recorded Audio</button>
+                            </div>
+                            <div id="multiResults" class="qa-results"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
